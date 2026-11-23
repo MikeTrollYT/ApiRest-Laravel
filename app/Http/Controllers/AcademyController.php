@@ -67,6 +67,13 @@ class AcademyController extends Controller
         return response()->json($academy);
     }
 
+    // Devuelve los cursos de una academia (ruta pública, sin token)
+    public function courses(string $id)
+    {
+        $academy = Academy::findOrFail($id);
+        return response()->json($academy->courses);
+    }
+
     // Solo el dueño puede eliminar su academia
     public function destroy(Request $request, string $id)
     {
