@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AcademyController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CourseController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -21,4 +22,5 @@ Route::middleware('auth:sanctum')->group(function () {
     // index y show son públicas en cuanto a autorización (cualquier usuario las ve)
     // store, update y destroy aplican autorización dentro del controlador
     Route::apiResource('academies', AcademyController::class);
+    Route::apiResource('courses', CourseController::class);
 });
