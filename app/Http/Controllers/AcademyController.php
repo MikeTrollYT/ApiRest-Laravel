@@ -70,7 +70,12 @@ class AcademyController extends Controller
     // Devuelve los cursos de una academia (ruta pública, sin token)
     public function courses(string $id)
     {
-        $academy = Academy::findOrFail($id);
+        $academy = Academy::find($id);
+
+        if (!$academy) {
+            return response()->json(['message' => 'Academia no encontrada'], 404);
+        }
+
         return response()->json($academy->courses);
     }
 
