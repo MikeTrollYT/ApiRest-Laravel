@@ -54,7 +54,7 @@ class AcademyController extends Controller
             return response()->json(['message' => 'No tienes permiso para modificar esta academia'], 403);
         }
 
-        $request->validate([
+        $data = $request->validate([
             'name'        => 'sometimes|string|max:100',
             'description' => 'nullable|string',
             'address'     => 'sometimes|string',
@@ -62,7 +62,7 @@ class AcademyController extends Controller
             'email'       => 'sometimes|email',
         ]);
 
-        $academy->update($request->all());
+        $academy->update($data);
 
         return response()->json($academy);
     }

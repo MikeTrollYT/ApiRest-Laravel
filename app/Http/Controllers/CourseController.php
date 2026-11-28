@@ -57,15 +57,15 @@ class CourseController extends Controller
             return response()->json(['message' => 'No tienes permiso para modificar este curso'], 403);
         }
 
-        $request->validate([
+        $data = $request->validate([
             'name'        => 'sometimes|string|max:100',
             'description' => 'nullable|string',
             'start_date'  => 'sometimes|date',
-            'end_date'    => 'sometimes|date|after:start_date',
+            'end_date'    => 'sometimes|date',
             'capacity'    => 'sometimes|integer|min:1',
         ]);
 
-        $course->update($request->all());
+        $course->update($data);
 
         return response()->json($course);
     }
